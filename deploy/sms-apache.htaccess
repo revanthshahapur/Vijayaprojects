@@ -1,0 +1,16 @@
+# Optional Apache: place this file inside the SMS build output directory that is served as /sms/
+# (i.e. the folder that contains index.html for the admin app, mapped to URL prefix /sms/).
+#
+# If the docroot is the merged site root (website + sms/ subfolder), use this ONLY under
+# the physical `sms/` directory as `sms/.htaccess`.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /sms/
+
+    RewriteRule ^index\.html$ - [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . /sms/index.html [L]
+</IfModule>
